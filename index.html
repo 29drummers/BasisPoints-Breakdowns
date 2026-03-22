@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CFA Level I Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Adaptive Practice Studio</p>
+        <h1>Train CFA Level I instincts with short reps and clear post-mortems.</h1>
+        <p class="hero-text">
+          Work original CFA-style questions, flag weak topics automatically, and recycle misses until the logic sticks.
+          It is built to feel less like a worksheet and more like a study cockpit.
+        </p>
+        <div class="hero-actions">
+          <button id="nextQuestionButton" class="primary-button" type="button">Load Next Question</button>
+          <button id="hintToggleButton" class="ghost-button" type="button">Show Hint</button>
+        </div>
+      </div>
+
+      <div class="hero-kpis">
+        <article class="stat-card">
+          <span class="stat-label">Score</span>
+          <strong id="scoreDisplay">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Accuracy</span>
+          <strong id="accuracyDisplay">0%</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Current Streak</span>
+          <strong id="streakDisplay">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Best Streak</span>
+          <strong id="bestStreakDisplay">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Review Queue</span>
+          <strong id="reviewCountDisplay">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Mastery</span>
+          <strong id="masteryDisplay">0%</strong>
+        </article>
+      </div>
+    </header>
+
+    <section class="panel control-strip">
+      <div class="control-block">
+        <p class="eyebrow">Mode</p>
+        <div id="modeGroup" class="toggle-row" aria-label="Practice mode"></div>
+      </div>
+
+      <div class="control-block">
+        <p class="eyebrow">Topic Filter</p>
+        <div id="topicGroup" class="chip-row" aria-label="Topic filter"></div>
+      </div>
+
+      <div class="control-block">
+        <p class="eyebrow">Confidence Check</p>
+        <div id="confidenceGroup" class="chip-row" aria-label="Confidence selection"></div>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="panel question-panel">
+        <div class="question-meta">
+          <div>
+            <p class="eyebrow" id="questionTopic">Topic</p>
+            <h2 id="questionTitle">Question title</h2>
+          </div>
+          <div class="badge-cluster">
+            <span class="meta-badge" id="questionDifficulty">Core</span>
+            <span class="meta-badge" id="questionConcept">Concept</span>
+          </div>
+        </div>
+
+        <p class="question-stem" id="questionStem"></p>
+
+        <section class="hint-panel is-hidden" id="hintPanel" aria-live="polite">
+          <p class="eyebrow">Hint</p>
+          <p id="hintText"></p>
+        </section>
+
+        <div id="choicesList" class="choices-list" role="list"></div>
+
+        <section class="feedback-panel" aria-live="polite">
+          <div class="feedback-header">
+            <div>
+              <span class="feedback-pill neutral" id="feedbackPill">Ready</span>
+              <h3 id="feedbackTitle">Pick an answer to unlock the walkthrough.</h3>
+            </div>
+            <button id="continueButton" class="primary-button" type="button" disabled>Next Question</button>
+          </div>
+
+          <p class="feedback-text" id="feedbackText">
+            Each response updates your topic mastery and, if needed, drops the concept into the review queue.
+          </p>
+
+          <div class="mistake-coach is-hidden" id="mistakeCoach">
+            <span class="mini-label">Why your choice missed</span>
+            <p id="mistakeReason"></p>
+          </div>
+
+          <div class="takeaway-grid">
+            <article class="takeaway-card">
+              <span class="mini-label">Exam Lens</span>
+              <strong id="takeawayText">Use the explanation panel to anchor the key idea.</strong>
+            </article>
+            <article class="takeaway-card">
+              <span class="mini-label">Formula / Anchor</span>
+              <strong id="formulaText">When it is numeric, the core calculation shows up here.</strong>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel coach-panel">
+          <p class="eyebrow">Adaptive Coach</p>
+          <h2 id="coachTitle">Warm up with a clean rep.</h2>
+          <p class="coach-copy" id="coachText">
+            Adaptive mode leans toward your weakest demonstrated topic and keeps missed concepts in circulation.
+          </p>
+
+          <div class="coach-grid">
+            <div class="coach-metric">
+              <span class="mini-label">Next Focus</span>
+              <strong id="focusTopicDisplay">Unseen topics</strong>
+            </div>
+            <div class="coach-metric">
+              <span class="mini-label">Answered</span>
+              <strong id="answeredDisplay">0</strong>
+            </div>
+            <div class="coach-metric">
+              <span class="mini-label">Overconfident Misses</span>
+              <strong id="calibrationDisplay">0</strong>
+            </div>
+          </div>
+
+          <button id="resetProgressButton" class="ghost-button danger" type="button">Reset Progress</button>
+        </section>
+
+        <section class="panel mastery-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Topic Mastery</p>
+              <h2>Where to press next</h2>
+            </div>
+          </div>
+          <div id="topicProgressList" class="topic-progress-list"></div>
+        </section>
+
+        <section class="panel review-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Review Queue</p>
+              <h2>Misses worth revisiting</h2>
+            </div>
+          </div>
+          <div id="reviewList" class="review-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="panel recap-panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Recent Reps</p>
+          <h2>Momentum and calibration</h2>
+        </div>
+      </div>
+      <div id="recentActivity" class="recent-activity"></div>
+    </section>
+
+    <p class="footnote">
+      All prompts in this tool are original practice questions inspired by CFA Level I topics, not official CFA Institute exam items.
+    </p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
